@@ -12,6 +12,7 @@ button.pack(pady=20)
 window.mainloop() """
 
 import tkinter as tk
+import requests
 window = tk.Tk()
 window.title("Valorant Agent Lookup")
 window.geometry("500x400")
@@ -22,9 +23,29 @@ title = tk.Label(
     font=("Arial", 18,)
 )
 title.pack(pady=30)
-window.mainloop()
 
 done = tk.Label(window, text="Type your desired Agents name",
                 font=("Arial", 12)
 )
 done.pack(pady=20)
+entry = tk.Entry(window, font=("Arial", 14))
+entry.pack(pady=10)
+result = tk.Label(window, text="", font=("Arial", 12))
+result.pack(pady=20)
+def search():
+    name = entry.get().lower()
+button = tk.Button(window, text="Search Agent", font=("Arial", 14), command = search)
+button.pack(pady=10)
+def search():
+    name = entry.get().lower()
+    link = "https://valorant-api.com/v1/agents"
+    response = requests.get(link)
+    data = response.json()["data"]
+    for agent in data:
+        if agent["displayName"].lower() == name:
+            role = agent["role"]["displayName"] if agent["role"] else "Idk"
+            result.config(text=role)
+            return
+        result.config(text="Not found")
+    
+window.mainloop()
